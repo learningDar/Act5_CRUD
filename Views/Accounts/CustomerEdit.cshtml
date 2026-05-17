@@ -1,0 +1,31 @@
+﻿@model Act5_CRUD.Models.Entities.Account
+
+@{
+    ViewData["Title"] = "Edit My Info";
+}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <p class="auth-eyebrow">My Account</p>
+        <h2>Edit My Info</h2>
+
+        <form method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input asp-for="FullName" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Phone</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+            <button type="submit" class="btn-auth">Save Changes</button>
+        </form>
+
+        <a asp-controller="Accounts" asp-action="Dashboard" class="btn-back">← Back to my account</a>
+    </div>
+</section>

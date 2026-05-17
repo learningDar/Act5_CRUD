@@ -1,0 +1,33 @@
+﻿@model Act5_CRUD.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <p class="auth-eyebrow">ToteyjSpace</p>
+        <h2>Welcome Back</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-msg">@ViewBag.Error</div>
+        }
+
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="juan@email.com" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn-auth">Sign In</button>
+        </form>
+
+        <p class="auth-footer-text">
+            No account yet? <a asp-controller="Accounts" asp-action="Register">Create one</a>
+        </p>
+    </div>
+</section>

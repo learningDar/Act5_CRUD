@@ -1,0 +1,43 @@
+﻿@model Act5_CRUD.Models.Entities.Account
+
+@{
+    ViewData["Title"] = "My Account";
+}
+
+<section class="dashboard-section">
+    <div class="dashboard-card">
+
+        <p class="dashboard-eyebrow">ToteyjSpace</p>
+        <h2>Welcome, @Model.FullName!</h2>
+        <p class="welcome-sub">Here's your account information.</p>
+
+        <div class="info-row">
+            <span class="info-label">Full Name</span>
+            <span class="info-value">@Model.FullName</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value">@Model.Email</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Phone</span>
+            <span class="info-value">@Model.Phone</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Member Since</span>
+            <span class="info-value">@Model.CreatedAt.ToString("MMMM dd, yyyy")</span>
+        </div>
+
+        <a asp-controller="Accounts" asp-action="CustomerEdit" class="btn-edit-account">Edit My Info</a>
+
+        <form method="post" asp-controller="Accounts" asp-action="CustomerDelete"
+              onsubmit="return confirm('Are you sure you want to delete your account? This cannot be undone.');">
+            <button type="submit" class="btn-delete-account">Delete My Account</button>
+        </form>
+
+        <div class="dashboard-footer">
+            <a asp-controller="Accounts" asp-action="Logout">Sign out</a>
+        </div>
+
+    </div>
+</section>

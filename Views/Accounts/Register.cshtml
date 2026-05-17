@@ -1,0 +1,41 @@
+﻿@model Act5_CRUD.Models.AddAccountViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <p class="auth-eyebrow">ToteyjSpace</p>
+        <h2>Create Account</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-msg">@ViewBag.Error</div>
+        }
+
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input asp-for="FullName" class="form-control" placeholder="Juan dela Cruz" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="juan@email.com" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input asp-for="Phone" class="form-control" placeholder="+63 912 345 6789" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn-auth">Create Account</button>
+        </form>
+
+        <p class="auth-footer-text">
+            Already have an account? <a asp-controller="Accounts" asp-action="Login">Sign in</a>
+        </p>
+    </div>
+</section>
